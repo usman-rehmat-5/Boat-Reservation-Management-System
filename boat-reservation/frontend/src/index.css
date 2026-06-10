@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { font-family: 'Outfit', sans-serif; }
+  body { @apply bg-gray-50 text-gray-900 antialiased; }
+  ::selection { background: rgba(14,165,233,0.2); color: #0284c7; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { @apply bg-gray-100; }
+  ::-webkit-scrollbar-thumb { @apply bg-gray-300 rounded-full hover:bg-gray-400; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-xl font-semibold 
+           hover:bg-primary-dark hover:shadow-lg hover:shadow-primary/25
+           active:scale-[0.97] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed
+           inline-flex items-center justify-center gap-2;
+  }
+  .btn-outline {
+    @apply border-2 border-primary text-primary px-6 py-3 rounded-xl font-semibold
+           hover:bg-primary hover:text-white hover:shadow-lg hover:shadow-primary/20
+           active:scale-[0.97] transition-all duration-200
+           inline-flex items-center justify-center gap-2;
+  }
+  .btn-secondary {
+    @apply bg-gray-100 text-gray-700 px-6 py-3 rounded-xl font-semibold
+           hover:bg-gray-200 hover:shadow-md
+           active:scale-[0.97] transition-all duration-200
+           inline-flex items-center justify-center gap-2;
+  }
+  .btn-danger {
+    @apply bg-red-500 text-white px-6 py-3 rounded-xl font-semibold
+           hover:bg-red-600 hover:shadow-lg hover:shadow-red-500/25
+           active:scale-[0.97] transition-all duration-200
+           inline-flex items-center justify-center gap-2;
+  }
+  .input-field {
+    @apply w-full border border-gray-200 rounded-xl px-4 py-3 
+           focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary
+           hover:border-gray-300 transition-all duration-200 text-sm
+           placeholder:text-gray-400 bg-white;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100 
+           hover:shadow-md transition-shadow duration-200;
+  }
+  .card-hover {
+    @apply card hover:shadow-xl hover:-translate-y-1 transition-all duration-300;
+  }
+  .card-glass {
+    @apply bg-white/80 backdrop-blur-xl rounded-2xl shadow-lg border border-white/20;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .badge-primary {
+    @apply badge bg-primary/10 text-primary;
+  }
+  .badge-success {
+    @apply badge bg-emerald-50 text-emerald-600;
+  }
+  .badge-warning {
+    @apply badge bg-amber-50 text-amber-600;
+  }
+  .badge-danger {
+    @apply badge bg-red-50 text-red-600;
+  }
+  .section-title {
+    @apply text-3xl md:text-4xl font-extrabold text-gray-900;
+  }
+  .section-subtitle {
+    @apply text-gray-500 mt-3 max-w-2xl;
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary-light to-primary;
+  }
+  .gradient-primary {
+    @apply bg-gradient-to-br from-primary via-primary to-primary-dark;
+  }
+}
+
+@layer utilities {
+  .animate-slide-in {
+    animation: slideIn 0.2s ease-out;
+  }
+  @keyframes slideIn {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}

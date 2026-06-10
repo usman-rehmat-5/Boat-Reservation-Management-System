@@ -1,0 +1,106 @@
+@startuml BoatReservationERD
+!define table(x) class x << (T,#FFAAAA) >>
+!define primary_key(x) <b><u>x</u></b>
+!define foreign_key(x) <u>x</u>
+
+hide methods
+hide stereotypes
+
+table(USERS) {
+  + primary_key(user_id) NUMBER
+  + full_name VARCHAR2(100)
+  + email VARCHAR2(150)
+  + password_hash VARCHAR2(255)
+  + phone VARCHAR2(20)
+  + role VARCHAR2(10)
+  + is_verified NUMBER(1)
+  + is_banned NUMBER(1)
+  + profile_pic VARCHAR2(255)
+  + verify_token VARCHAR2(255)
+  + reset_token VARCHAR2(255)
+  + reset_expires DATE
+  + created_at DATE
+  + updated_at DATE
+}
+
+table(BOATS) {
+  + primary_key(boat_id) NUMBER
+  + name VARCHAR2(100)
+  + boat_type VARCHAR2(50)
+  + capacity NUMBER
+  + price_per_hour NUMBER(10,2)
+  + location VARCHAR2(200)
+  + description CLOB
+  + image_url VARCHAR2(255)
+  + status VARCHAR2(15)
+  + avg_rating NUMBER(3,2)
+  + total_reviews NUMBER
+  + created_at DATE
+  + updated_at DATE
+}
+
+table(RESERVATIONS) {
+  + primary_key(reservation_id) NUMBER
+  + foreign_key(user_id) NUMBER
+  + foreign_key(boat_id) NUMBER
+  + start_datetime DATE
+  + end_datetime DATE
+  + duration_hours NUMBER(5,2)
+  + passengers NUMBER
+  + total_amount NUMBER(10,2)
+  + status VARCHAR2(15)
+  + cancel_reason VARCHAR2(500)
+  + created_at DATE
+  + updated_at DATE
+}
+
+table(PAYMENTS) {
+  + primary_key(payment_id) NUMBER
+  + foreign_key(reservation_id) NUMBER
+  + foreign_key(user_id) NUMBER
+  + amount NUMBER(10,2)
+  + method VARCHAR2(30)
+  + status VARCHAR2(15)
+  + transaction_id VARCHAR2(100)
+  + payment_details VARCHAR2(500)
+  + paid_at DATE
+  + created_at DATE
+}
+
+table(REVIEWS) {
+  + primary_key(review_id) NUMBER
+  + foreign_key(user_id) NUMBER
+  + foreign_key(boat_id) NUMBER
+  + foreign_key(reservation_id) NUMBER
+  + rating NUMBER(1)
+  + review_comment VARCHAR2(1000)
+  + created_at DATE
+}
+
+table(CONTACT_MESSAGES) {
+  + primary_key(contact_id) NUMBER
+  + name VARCHAR2(100)
+  + email VARCHAR2(150)
+  + subject VARCHAR2(200)
+  + message CLOB
+  + is_read NUMBER(1)
+  + created_at DATE
+}
+
+table(SETTINGS) {
+  + primary_key(key) VARCHAR2(100)
+  + value VARCHAR2(500)
+}
+
+' Relationships
+USERS ||--o{ RESERVATIONS : "user_id"
+BOATS ||--o{ RESERVATIONS : "boat_id"
+
+USERS ||--o{ REVIEWS : "user_id"
+BOATS ||--o{ REVIEWS : "boat_id"
+RESERVATIONS ||--o{ REVIEWS : "reservation_id"
+
+RESERVATIONS ||--o{ PAYMENTS : "reservation_id"
+USERS ||--o{ PAYMENTS : "user_id"
+
+@enduml
